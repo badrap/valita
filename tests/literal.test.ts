@@ -50,4 +50,16 @@ describe("literal()", () => {
     expect(() => t.parse(1n)).to.throw(v.ValitaError);
     expect(() => t.parse(false)).to.throw(v.ValitaError);
   });
+  it("shows Infinity and -Infinity correctly in error messages", () => {
+    expect(v.literal(Infinity).try(1)).toMatchObject({
+      ok: false,
+      message: "invalid_literal at . (expected Infinity)",
+    });
+    expect(
+      v.union(v.literal(Infinity), v.literal(-Infinity)).try(1),
+    ).toMatchObject({
+      ok: false,
+      message: "invalid_literal at . (expected Infinity or -Infinity)",
+    });
+  });
 });
