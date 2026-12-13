@@ -979,8 +979,10 @@ abstract class ParserImpl<Output> implements Parser<Output> {
           : (r as unknown as { _issueTree: IssueTree })._issueTree;
       });
     }
+    // The given type gets an actual value here, even when the original
+    // value was missing, so don't pass on FLAG_MISSING_VALUE.
     return new TransformTypeImpl(inner, (v, flags) =>
-      callMatcher(input[MATCHER_SYMBOL], v, flags),
+      callMatcher(input[MATCHER_SYMBOL], v, flags & ~FLAG_MISSING_VALUE),
     );
   }
 

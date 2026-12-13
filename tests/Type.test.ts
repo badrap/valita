@@ -471,6 +471,39 @@ describe("Type", () => {
       expect(t.parse("a")).to.equal("abcd");
     });
 
+    it("passes a missing property's default value to the given type", () => {
+      const t = v.object({
+        a: v
+          .string()
+          .optional(() => "x")
+          .chain(v.string().map((s) => s.toUpperCase())),
+      });
+      expect(t.parse({})).toEqual({ a: "X" });
+      expect(t.parse({ a: undefined })).toEqual({ a: "X" });
+    });
+
+    it("matches a missing property's default value against the given union type", () => {
+      const t = v.object({
+        a: v
+          .string()
+          .optional(() => "x")
+          .chain(v.union(v.literal("x"), v.literal("y"))),
+      });
+      expect(t.parse({})).toEqual({ a: "x" });
+      expect(t.parse({ a: undefined })).toEqual({ a: "x" });
+    });
+
+    it("validates a missing property's default value fully with the given type", () => {
+      const t = v.object({
+        a: v
+          .unknown()
+          .optional(() => ({ b: 1 }))
+          .chain(v.object({ b: v.string().optional() })),
+      });
+      expect(t.try({})).toMatchObject({ ok: false });
+      expect(t.try({ a: undefined })).toMatchObject({ ok: false });
+    });
+
     it("works together with .try()", () => {
       const s = v.string();
       const t = v.unknown().chain((x) => s.try(x));
