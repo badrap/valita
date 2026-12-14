@@ -1,5 +1,11 @@
 # @badrap/valita
 
+## 0.5.7
+
+### Patch Changes
+
+- [#139](https://github.com/badrap/valita/pull/139) [`b0f875d`](https://github.com/badrap/valita/commit/b0f875dafb393a3bb8c5c0886b5d9b3ec52f78db) Thanks [@bardrop](https://github.com/bardrop)! - fix: make types given to `.chain(...)` parse a missing optional value the same way as `undefined`
+
 ## 0.5.6
 
 ### Patch Changes
