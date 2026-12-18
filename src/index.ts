@@ -297,7 +297,13 @@ function separatedList(list: string[], sep: "or" | "and"): string {
 }
 
 function formatLiteral(value: Literal): string {
-  return typeof value === "bigint" ? `${value}n` : JSON.stringify(value);
+  if (typeof value === "bigint") {
+    return `${value}n`;
+  } else if (typeof value === "number" && !Number.isFinite(value)) {
+    // JSON.stringify(...) would turn these into "null".
+    return String(value);
+  }
+  return JSON.stringify(value);
 }
 
 function countIssues(tree: IssueTree): number {
