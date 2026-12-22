@@ -299,11 +299,11 @@ function separatedList(list: string[], sep: "or" | "and"): string {
 function formatLiteral(value: Literal): string {
   if (typeof value === "bigint") {
     return `${value}n`;
-  } else if (typeof value === "number" && !Number.isFinite(value)) {
-    // JSON.stringify(...) would turn these into "null".
+  } else if (typeof value === "number") {
     return String(value);
+  } else {
+    return JSON.stringify(value);
   }
-  return JSON.stringify(value);
 }
 
 function countIssues(tree: IssueTree): number {
@@ -2353,7 +2353,7 @@ class LiteralTypeImpl<L extends Literal> extends TypeImpl<L> {
     const value = this.value;
     const issue = expectedLiteral([value]);
     return (this.#matcher ??= taggedMatcher(TAG_LITERAL, (v) =>
-      v === value ? undefined : issue,
+      Object.is(v, value) ? undefined : issue,
     ));
   }
 }
