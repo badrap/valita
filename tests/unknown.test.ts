@@ -8,6 +8,7 @@ describe("unknown()", () => {
       expect(t.parse(val)).to.equal(val);
     }
   });
+
   it("has output type 'unknown'", () => {
     const _t = v.unknown();
     expectTypeOf<v.Infer<typeof _t>>().toEqualTypeOf<unknown>();

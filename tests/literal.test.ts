@@ -7,11 +7,13 @@ describe("literal()", () => {
     expect(t.parse("test")).to.equal("test");
     expectTypeOf<v.Infer<typeof t>>().toEqualTypeOf<"test">();
   });
+
   it("accepts number literals", () => {
     const t = v.literal(1);
     expect(t.parse(1)).to.equal(1);
     expectTypeOf<v.Infer<typeof t>>().toEqualTypeOf<1>();
   });
+
   it("accepts NaN, Infinity and -Infinity", () => {
     const t1 = v.literal(NaN);
     expect(t1.parse(NaN)).toBe(NaN);
@@ -25,16 +27,19 @@ describe("literal()", () => {
     expect(t3.parse(-Infinity)).toBe(-Infinity);
     expectTypeOf<v.Infer<typeof t3>>().toEqualTypeOf<number>();
   });
+
   it("accepts bigint literals", () => {
     const t = v.literal(1n);
     expect(t.parse(1n)).to.equal(1n);
     expectTypeOf<v.Infer<typeof t>>().toEqualTypeOf<1n>();
   });
+
   it("accepts boolean literals", () => {
     const t = v.literal(true);
     expect(t.parse(true)).to.equal(true);
     expectTypeOf<v.Infer<typeof t>>().toEqualTypeOf<true>();
   });
+
   it("rejects other literals when expecting a string literal", () => {
     const t = v.literal("test");
     expect(() => t.parse("other")).to.throw(v.ValitaError);
@@ -42,6 +47,7 @@ describe("literal()", () => {
     expect(() => t.parse(1n)).to.throw(v.ValitaError);
     expect(() => t.parse(true)).to.throw(v.ValitaError);
   });
+
   it("rejects other literals when expecting a numeric literal", () => {
     const t = v.literal(1);
     expect(() => t.parse("test")).to.throw(v.ValitaError);
@@ -49,6 +55,7 @@ describe("literal()", () => {
     expect(() => t.parse(1n)).to.throw(v.ValitaError);
     expect(() => t.parse(true)).to.throw(v.ValitaError);
   });
+
   it("rejects other literals when expecting a bigint literal", () => {
     const t = v.literal(1n);
     expect(() => t.parse("test")).to.throw(v.ValitaError);
@@ -56,6 +63,7 @@ describe("literal()", () => {
     expect(() => t.parse(2n)).to.throw(v.ValitaError);
     expect(() => t.parse(true)).to.throw(v.ValitaError);
   });
+
   it("rejects other literals when expecting a boolean literal", () => {
     const t = v.literal(true);
     expect(() => t.parse("test")).to.throw(v.ValitaError);
@@ -63,6 +71,7 @@ describe("literal()", () => {
     expect(() => t.parse(1n)).to.throw(v.ValitaError);
     expect(() => t.parse(false)).to.throw(v.ValitaError);
   });
+
   it("shows Nan, Infinity and -Infinity correctly in error messages", () => {
     expect(v.literal(Infinity).try(1)).toMatchObject({
       ok: false,

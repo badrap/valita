@@ -8,10 +8,12 @@ describe("never()", () => {
       expect(() => t.parse(val)).to.throw(v.ValitaError);
     }
   });
+
   it("has output type 'never'", () => {
     const _t = v.never();
     expectTypeOf<v.Infer<typeof _t>>().toEqualTypeOf<never>();
   });
+
   it("never propagates to assert()", () => {
     let called = false;
     const t = v.never().assert(() => {
@@ -21,6 +23,7 @@ describe("never()", () => {
     expect(() => t.parse(null)).to.throw(v.ValitaError);
     expect(called).toBe(false);
   });
+
   it("never propagates to map()", () => {
     let called = false;
     const t = v.never().map(() => {
@@ -30,6 +33,7 @@ describe("never()", () => {
     expect(() => t.parse(null)).to.throw(v.ValitaError);
     expect(called).toBe(false);
   });
+
   it("never propagates to chain()", () => {
     let called = false;
     const t = v.never().chain(() => {
