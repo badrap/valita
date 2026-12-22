@@ -1,5 +1,15 @@
 # @badrap/valita
 
+## 0.5.7
+
+### Patch Changes
+
+- [#139](https://github.com/badrap/valita/pull/139) [`b0f875d`](https://github.com/badrap/valita/commit/b0f875dafb393a3bb8c5c0886b5d9b3ec52f78db) Thanks [@bardrop](https://github.com/bardrop)! - fix: make types given to `.chain(...)` parse a missing optional value the same way as `undefined`
+
+- [`3708418`](https://github.com/badrap/valita/commit/37084182dac2ee75b3668f440c5a56895fa0fd65) Thanks [@jviide](https://github.com/jviide)! - fix: match `NaN` with `v.literal(NaN)`
+
+- [#141](https://github.com/badrap/valita/pull/141) [`c3ba307`](https://github.com/badrap/valita/commit/c3ba30739f467f1aace9a59e91ce7d9267b36026) Thanks [@bardrop](https://github.com/bardrop)! - fix: show `Infinity` and `-Infinity` literals correctly in `invalid_literal` messages instead of `null`
+
 ## 0.5.6
 
 ### Patch Changes
