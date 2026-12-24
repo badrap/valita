@@ -309,6 +309,38 @@ describe("object()", () => {
     expect(o).to.deep.equal({ a: 1, b: 2 });
   });
 
+  it("passes through unrecognized keys when mode=passthrough and there are transformed values", () => {
+    const t = v.object({
+      a: v.number().map((x) => x + 1),
+      b: v.number(),
+      c: v.number().optional(() => 3),
+    });
+    const i = { x: "x", a: 1, b: 2, y: undefined };
+    const o = t.parse(i, { mode: "passthrough" });
+    expect(o).toStrictEqual({ x: "x", a: 2, b: 2, y: undefined, c: 3 });
+    expect(i).toStrictEqual({ x: "x", a: 1, b: 2, y: undefined });
+  });
+
+  it("passes through unrecognized keys in nested objects when mode=passthrough and there are transformed values", () => {
+    const t = v.object({
+      nested: v.object({ a: v.number().map((x) => x + 1) }),
+    });
+    const o = t.parse(
+      { nested: { a: 1, b: 2 }, c: 3 },
+      { mode: "passthrough" },
+    );
+    expect(o).toStrictEqual({ nested: { a: 2, b: 2 }, c: 3 });
+  });
+
+  it("safely sets __proto__ in a cloned output when mode=passthrough", () => {
+    const t = v.object({ a: v.number().map((x) => x + 1) });
+    const o = t.parse(JSON.parse('{ "a": 1, "__proto__": { "b": 2 } }'), {
+      mode: "passthrough",
+    });
+    expect(o).toStrictEqual(JSON.parse('{ "a": 2, "__proto__": { "b": 2 } }'));
+    expect(Object.getPrototypeOf(o)).toBe(Object.prototype);
+  });
+
   it("strips unrecognized keys when mode=strip", () => {
     const t = v.object({ a: v.number() });
     const o = t.parse({ a: 1, b: 2 }, { mode: "strip" });

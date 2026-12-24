@@ -1408,12 +1408,16 @@ function createObjectMatcher(
 
   const clone = (
     obj: Record<string, unknown>,
+    flags: number,
     enumeratedBits: BitSet,
     indexedBits: BitSet,
   ) => {
     const output = {};
 
-    if (restMatcher === undefined) {
+    if (
+      flags & (FLAG_FORBID_EXTRA_KEYS | FLAG_STRIP_EXTRA_KEYS) &&
+      restMatcher === undefined
+    ) {
       for (let m = 0; m < indexedEntries.length; m++) {
         if (getBit(enumeratedBits, m) || getBit(indexedBits, m)) {
           const k = indexedEntries[m].key;
@@ -1472,7 +1476,7 @@ function createObjectMatcher(
             issues === undefined &&
             output === undefined
           ) {
-            output = clone(obj, enumeratedBits, indexedBits);
+            output = clone(obj, flags, enumeratedBits, indexedBits);
           }
           continue;
         }
@@ -1488,7 +1492,7 @@ function createObjectMatcher(
         } else if (!r.ok) {
           issues = joinIssues(issues, prependPath(key, r));
         } else if (issues === undefined) {
-          output ??= clone(obj, enumeratedBits, indexedBits);
+          output ??= clone(obj, flags, enumeratedBits, indexedBits);
           set(output, key, r.value);
         }
 
@@ -1524,7 +1528,7 @@ function createObjectMatcher(
         } else if (!r.ok) {
           issues = joinIssues(issues, prependPath(entry.key, r));
         } else if (issues === undefined) {
-          output ??= clone(obj, enumeratedBits, indexedBits);
+          output ??= clone(obj, flags, enumeratedBits, indexedBits);
           set(output, entry.key, r.value);
         }
 
