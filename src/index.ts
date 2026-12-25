@@ -2352,8 +2352,11 @@ class LiteralTypeImpl<L extends Literal> extends TypeImpl<L> {
     }
     const value = this.value;
     const issue = expectedLiteral([value]);
-    return (this.#matcher ??= taggedMatcher(TAG_LITERAL, (v) =>
-      Object.is(v, value) ? undefined : issue,
+    return (this.#matcher ??= taggedMatcher(
+      TAG_LITERAL,
+      Number.isNaN(value)
+        ? (v) => (Number.isNaN(v) ? undefined : issue)
+        : (v) => (v === value ? undefined : issue),
     ));
   }
 }
