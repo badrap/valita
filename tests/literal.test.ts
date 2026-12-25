@@ -14,9 +14,24 @@ describe("literal()", () => {
     expectTypeOf<v.Infer<typeof t>>().toEqualTypeOf<1>();
   });
 
+  it("treats 0 and -0 as equal", () => {
+    const tZero = v.literal(0);
+    expect(tZero.parse(0)).toBe(0);
+    expect(tZero.parse(-0)).toBe(-0);
+    expect(() => tZero.parse(0n)).to.throw(v.ValitaError);
+    expect(() => tZero.parse(false)).to.throw(v.ValitaError);
+
+    const tNegZero = v.literal(-0);
+    expect(tNegZero.parse(0)).toBe(0);
+    expect(tNegZero.parse(-0)).toBe(-0);
+    expect(() => tNegZero.parse(0n)).to.throw(v.ValitaError);
+  });
+
   it("accepts NaN, Infinity and -Infinity", () => {
     const t1 = v.literal(NaN);
     expect(t1.parse(NaN)).toBe(NaN);
+    expect(() => t1.parse("NaN")).to.throw(v.ValitaError);
+    expect(() => t1.parse(undefined)).to.throw(v.ValitaError);
     expectTypeOf<v.Infer<typeof t1>>().toEqualTypeOf<number>();
 
     const t2 = v.literal(Infinity);

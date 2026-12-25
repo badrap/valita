@@ -231,7 +231,46 @@ describe("union()", () => {
     expect(t.parse("test1")).to.deep.equal(1);
   });
 
+  it("matches 0, -0 and NaN literals consistently with Map lookup", () => {
+    const tZeroOrOne = v.union(v.literal(0), v.literal(1));
+    expect(tZeroOrOne.parse(0)).toBe(0);
+    expect(tZeroOrOne.parse(-0)).toBe(-0);
+
+    const tNegZeroOrOne = v.union(v.literal(-0), v.literal(1));
+    expect(tNegZeroOrOne.parse(0)).toBe(0);
+    expect(tNegZeroOrOne.parse(-0)).toBe(-0);
+
+    const tPrecedence = v.union(
+      v.literal(0).map(() => "zero"),
+      v.number().map(() => "number"),
+    );
+    expect(tPrecedence.parse(-0)).toBe("zero");
+
+    const tNanOrOne = v.union(v.literal(NaN), v.literal(1));
+    expect(tNanOrOne.parse(NaN)).toBe(NaN);
+    expect(() => tNanOrOne.parse("NaN")).to.throw(v.ValitaError);
+  });
+
   describe("of objects", () => {
+    it("discriminates 0, -0 and NaN literals consistently with Map lookup", () => {
+      const tZeroOrOne = v.union(
+        v.object({ type: v.literal(0), a: v.string() }),
+        v.object({ type: v.literal(1), b: v.number() }),
+      );
+      expect(tZeroOrOne.parse({ type: -0, a: "ok" })).toEqual({
+        type: -0,
+        a: "ok",
+      });
+
+      const tNanOrOne = v.union(
+        v.object({ type: v.literal(NaN), a: v.string() }),
+        v.object({ type: v.literal(1), b: v.number() }),
+      );
+      expect(tNanOrOne.parse({ type: NaN, a: "ok" })).toEqual({
+        type: NaN,
+        a: "ok",
+      });
+    });
     it("discriminates based on base types", () => {
       const t = v.union(
         v.object({ type: v.number() }),
